@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Model plugin contract harness</title>
+  <style>
+    html, body, #host { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+    .architecture-canvas-frame { width: 100%; height: 100%; border: 0; display: block; }
+    #status { position: fixed; z-index: 5; right: 8px; bottom: 8px; padding: 4px 8px; background: #fff; }
+  </style>
+</head>
+<body>
+  <div id="host"></div><output id="status">initializing</output>
+  <script src="/static/js/model_plugin_iframe.js"></script>
+  <script src="/static/js/model_plugin_kernel.js"></script>
+  <script src="/static/js/model_plugin_host.js"></script>
+  <script src="/plugins/arch-canvas/frontend/plugin.js"></script>
+  <script>
+    const plugin = ModelPluginKernel.get("arch-canvas");
+    const bridge = ModelPluginHost.createBridge({
+      context: { documentTitle: "Harness document", sectionNumber: "1.2", sectionTitle: "Logical view",
+        contentBlockId: "figure-1", modelTitle: "Harness figure caption" },
+      actions: {}, ai: { run: async () => ({ status: "ok", answer: "Harness" }) }, services: {}
+    });
+    const controller = ModelPluginKernel.mount(plugin, document.getElementById("host"), plugin.createEmpty(), bridge);
+    window.testController = controller;
+    controller.ready.then(async () => {
+      const state = await controller.getState();
+      document.body.dataset.ready = "true";
+      document.body.dataset.title = state.title;
+      document.body.dataset.blocks = String(state.spec.blocks.length);
+      document.getElementById("status").value = "ready";
+    }).catch(error => { document.getElementById("status").value = error.message; });
+  </script>
+</body>
+</html>

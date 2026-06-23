@@ -1,0 +1,10 @@
+"use strict";
+const assert=require("assert"),fs=require("fs");
+const source=fs.readFileSync("plugins/architecture_canvas/frontend/editor_runtime.html","utf8");
+assert(!source.includes("let uid=100"));
+assert(source.includes("function nid(prefix)"));
+assert(source.includes("reservedIds.add(id)"));
+assert(source.includes("if(!S.dirty.B)S.codeB=nextB"));
+assert(source.includes("if(!S.dirty.C)S.codeC=nextC"));
+assert(source.includes("S.dirty={B:false,C:false};buildStage()"));
+console.log("architecture canvas source tests: ok");

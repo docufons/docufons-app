@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>Class editor QA harness</title>
+<style>html,body,iframe{width:100%;height:100%;margin:0;border:0}</style>
+<!-- Static QA uses the source folder; DocuFons serves the same assets at plugin id /plugins/class/. -->
+<iframe id="editor" src="/plugins/mermaid_class/frontend/editor_runtime.html?v=4"></iframe>
+<script>
+const frame=document.getElementById("editor"),channel="docufons:model-plugin",instanceId="qa:class";
+function send(type,payload={},requestId=null){frame.contentWindow.postMessage({channel,protocolVersion:1,pluginId:"class",instanceId,type,requestId,payload},location.origin)}
+addEventListener("message",event=>{const msg=event.data;if(event.source!==frame.contentWindow||!msg||msg.channel!==channel)return;
+  if(msg.type==="plugin:ready")send("host:initialize",{title:"QA class diagram",hostCapabilities:["ai-history"],context:{documentTitle:"QA document",sectionNumber:"2.1"},spec:{schemaVersion:2,profile:"class-diagram-core",width:1180,height:760,direction:"top-down",classifiers:[{id:"service",label:"Service",tag:"Application",kind:"class",stereotype:"service",abstract:false,x:100,y:100,width:230,height:150,attributes:[{id:"id",visibility:"private",name:"id",type:"UUID",multiplicity:"1",defaultValue:"",static:false,derived:false}],operations:[{id:"handle",visibility:"public",name:"handle",returnType:"void",static:false,abstract:false,parameters:[]}],appearance:{fill:"#e6f1fb",border:"#2563eb",borderStyle:"solid",showAttributes:true,showOperations:true}},{id:"repo",label:"Repository",tag:"Data",kind:"interface",stereotype:"repository",abstract:false,x:500,y:100,width:230,height:135,attributes:[],operations:[],appearance:{fill:"#eeedfe",border:"#7c3aed",borderStyle:"solid",showAttributes:true,showOperations:true}}],relationships:[{id:"uses",from:"service",to:"repo",label:"uses",tag:"",kind:"dependency",sourceRole:"",targetRole:"",sourceMultiplicity:"",targetMultiplicity:"",navigability:"target",routing:"elbow",sourceAnchor:null,targetAnchor:null,waypoints:[],appearance:{lineStyle:"dashed"}}]}});
+  else if(msg.type==="plugin:ai-history-request")send("host:ai-history-result",{turns:[{role:"user",content:"Explain the repository boundary"},{role:"assistant",content:"The interface separates persistence from service behavior."}],scope:msg.payload.scope,purpose:msg.payload.purpose},msg.requestId);
+  else if(msg.type==="plugin:ai-request")send("host:ai-result",{result:{status:"ok",answer:"QA response"}},msg.requestId);
+});
+</script>

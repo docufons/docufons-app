@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Business Process iframe harness</title>
+  <style>html,body,#host{width:100%;height:100%;margin:0;overflow:hidden}.business-process-frame{width:100%;height:100%;border:0;display:block}</style>
+</head>
+<body>
+  <div id="host"></div>
+  <script src="/static/js/model_plugin_iframe.js?v=3"></script>
+  <script src="/static/js/model_plugin_kernel.js"></script>
+  <script src="/static/js/model_plugin_host.js"></script>
+  <script src="/plugins/bpmn/frontend/plugin.js"></script>
+  <script>
+    const plugin=ModelPluginKernel.get("bpmn");
+    const turns=[
+      {role:"user",content:"Where can this process fail?",ts:1710000000,focus_block_id:"process-1",model_type:"bpmn"},
+      {role:"assistant",content:"Check timeout and rejection paths.",ts:1710000001,focus_block_id:"process-1",model_type:"bpmn"}
+    ];
+    const bridge=ModelPluginHost.createBridge({
+      context:{documentId:"doc-1",documentTitle:"Harness document",sectionId:"section-1",sectionNumber:"1.2",sectionTitle:"Process view",contentBlockId:"process-1",modelTitle:"Harness process"},
+      actions:{},
+      ai:{run:async()=>({status:"ok",answer:"Harness response"}),history:async()=>turns,feedback:()=>{}},
+      services:{}
+    });
+    window.testController=ModelPluginKernel.mount(plugin,document.getElementById("host"),plugin.createEmpty(),bridge);
+    window.testController.ready.then(()=>document.body.dataset.ready="true");
+  </script>
+</body>
+</html>
