@@ -9,7 +9,6 @@ import os
 
 # Product name — single source of truth for branding (templates read this via a
 # context processor; change it here to rebrand the whole UI).
-from aiteac.moderator_app.ai import tmp_key
 
 APP_NAME = "DocuFons"
 
@@ -67,7 +66,7 @@ class Config:
 
     # Active model/version. The provider is derived from the registry row.
     LLM_MODEL = os.environ.get("LLM_MODEL", "gpt-4.1-mini")
-    OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", tmp_key.MY_OPENAI_API_KEY)
+    OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "")
     OPENAI_BASE_URL = os.environ.get("OPENAI_BASE_URL", "")  # optional gateway/proxy
 
     # --- Guardrails (balance cost vs. accuracy) ---
