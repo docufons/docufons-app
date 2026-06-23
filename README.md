@@ -28,7 +28,7 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 ## What it does
 
 - **Projects → Documents.** A project groups any set of related documents — a product
-  spec alongside its ADR, a business case alongside its solution overview, a set of
+  spec alongside design notes, a business case alongside its solution overview, a set of
   meeting minutes alongside the decisions they produced. There is no assumption about
   document type.
 - **Numbered recursive sections.** Build an outline of sections (1, 1.1, 1.1.1, 2 …).
@@ -57,9 +57,9 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 - **Whole-project export.** Export every document in a project as one combined Word,
   PDF, or HTML file.
 - **Templates.** The template system is generic — start from your organisation's own
-  document structures, or save any document as a reusable template. Three
+  document structures, or save any document as a reusable template. Two
   architecture-oriented templates ship built in (TOGAF Architecture Definition
-  Document, ADR, Solution Overview) as a starting point.
+  Document and Solution Overview) as a starting point.
 - **Version history.** Save labelled checkpoints, compare a version against the current
   document (block-level diff), and restore — restoring first snapshots the current
   state, so it is always reversible.
