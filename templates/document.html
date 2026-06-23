@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}{{ document.title }} · Editor{% endblock %}
+{% block head %}{% endblock %}
+{% block crumbs %}<a id="crumbProject" href="#">project</a> <span>/</span> {{ document.title }}{% endblock %}
+{% block actions %}
+  <span id="saveState" class="save-state">saved</span>
+  <button id="btnUndo" class="btn btn-sm" title="Undo (Ctrl/Cmd+Z)" disabled>Undo</button>
+  <button id="btnRedo" class="btn btn-sm" title="Redo (Ctrl+Y / Cmd+Shift+Z)" disabled>Redo</button>
+  <button id="btnTags" class="btn btn-sm">Tags</button>
+  <button id="btnHistory" class="btn btn-sm">History</button>
+  <button id="btnTemplate" class="btn btn-sm">Save as template</button>
+  <div class="menu-wrap">
+    <button id="btnExport" class="btn">Export ▾</button>
+    <div id="exportMenu" class="menu" hidden>
+      <button data-fmt="docx">Word (.docx)</button>
+      <button data-fmt="pdf">PDF (.pdf)</button>
+      <button data-fmt="html">HTML (.html)</button>
+    </div>
+  </div>
+{% endblock %}
+{% block main %}
+  <div class="doc-layout" id="docLayout" data-doc-id="{{ document.id }}" data-project-id="{{ document.project_id }}">
+    <aside class="outline" id="outline" aria-label="Document outline"></aside>
+    <div class="splitter" id="splitL" title="Drag to resize"></div>
+    <section class="doc-canvas">
+      <div class="doc-head">
+        <input id="docTitle" class="doc-title-input" type="text" value="{{ document.title }}" aria-label="Document title" />
+        <div class="doc-tags" id="docTags"></div>
+        <div class="meta-grid" id="metaGrid"></div>
+      </div>
+      <div id="docBody" class="doc-body"></div>
+    </section>
+    <div class="splitter" id="splitR" title="Drag to resize"></div>
+    <aside class="help-panel" id="helpPanel" aria-label="Guidance">
+      <div class="help-head">
+        <b>Guidance</b>
+        <button id="helpPin" class="btn btn-sm btn-ghost" hidden>Unpin</button>
+      </div>
+      <div class="help-body" id="helpBody">
+        <p class="help-empty">Hover a section (or click its <b>?</b>) to see the template's guidance and examples here.</p>
+      </div>
+      <div class="help-vsplit" id="helpVSplit" title="Drag to resize the guidance / chat split"></div>
+      <div class="help-ai">
+        <div class="help-ai-head">
+          <span class="help-ai-label">Ask AI about this section</span>
+          <button id="aiHistory" class="ai-history-btn" title="See the full conversation for this document">History</button>
+        </div>
+        <div id="aiFocus" class="ai-focus" hidden></div>
+        <textarea id="aiQuestion" placeholder="e.g. Draft an example for this section based on the guidance…"></textarea>
+        <div class="help-ai-actions">
+          <button id="aiAsk" class="btn btn-sm btn-primary">Ask</button>
+          <button id="aiBrainstorm" class="btn btn-sm">Brainstorm</button>
+          <button id="aiReview" class="btn btn-sm">Review section</button>
+          <button id="aiReviewDoc" class="btn btn-sm">Review doc</button>
+          <button id="aiTable" class="btn btn-sm">Generate table</button>
+        </div>
+        <div id="aiResult" class="ai-result" hidden></div>
+        <div class="help-ai-note" id="aiNote"></div>
+      </div>
+    </aside>
+  </div>
+  <div id="modal" class="modal" hidden>
+    <div class="modal-head">
+      <span id="modalTitle">Model editor</span>
+      <div class="modal-actions">
+        <button id="modalCancel" class="btn">← Back to document</button>
+        <button id="modalSave" class="btn btn-primary">Save model</button>
+      </div>
+    </div>
+    <div id="modalBody" class="modal-body"></div>
+  </div>
+{% endblock %}
+{% block scripts %}
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+  <script>window.mermaid && mermaid.initialize({ startOnLoad: false, theme: 'neutral' });</script>
+  <script src="{{ url_for('static', filename='js/canvas_engine.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/canvas_layout.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/model_plugin_iframe.js') }}?v=3"></script>
+  <script src="{{ url_for('static', filename='js/model_plugin_kernel.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/model_plugin_host.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/model_plugin_support.js') }}"></script>
+  {% for plugin_script in model_plugin_scripts %}
+  <script src="{{ plugin_script }}?v=8"></script>
+  {% endfor %}
+  <script src="{{ url_for('static', filename='js/richtext.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/document.js') }}?v=3"></script>
+{% endblock %}

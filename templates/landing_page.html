@@ -1,0 +1,500 @@
+{% extends "base.html" %}
+{% block title %}{{ app_name }} — documentation that stays alive{% endblock %}
+{% block body_class %}landing-page{% endblock %}
+{% block crumbs %}
+  <nav class="landing-nav" aria-label="Landing page">
+    <a href="#why">Why DocuFons</a>
+    <a href="{{ url_for('workspace.page_projects') }}">My Workspace</a>
+    <a href="https://github.com/docufons/docufons-app">GitHub</a>
+  </nav>
+{% endblock %}
+{% block actions %}
+  <a class="btn btn-primary landing-start" href="{{ url_for('workspace.page_projects') }}">Get started</a>
+{% endblock %}
+{% block head %}
+<style>
+  .landing-page { --landing-max:1080px; }
+  .landing-page .appbar {
+    height: 54px;
+    padding: 0 max(24px, calc((100vw - var(--landing-max)) / 2));
+    background: rgba(244,243,239,.92);
+    border-bottom: 0;
+  }
+  .landing-page .appbar-search { display:none; }
+  .landing-page .brand-mark { width:20px; height:20px; }
+  .landing-page .brand-word { font-size:13px; }
+  .landing-nav { display:flex; gap:24px; align-items:center; }
+  .landing-nav a { color:var(--ink-soft); font-size:12px; font-weight:500; }
+  .landing-nav a:hover { color:var(--ink); }
+  .landing-start { padding:8px 13px; border-radius:7px; font-size:12px; font-weight:700; }
+  .landing-page .main { height:auto; min-height:calc(100vh - 54px); overflow:visible; }
+  .landing-wrap { max-width:var(--landing-max); margin:0 auto; padding:0 24px; }
+  .eyebrow {
+    color:var(--accent);
+    font:700 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+  }
+  .landing-hero {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:58px;
+    align-items:center;
+    padding:78px 0 132px;
+  }
+  .landing-hero h1 {
+    max-width:10.5ch;
+    margin:12px 0 0;
+    font-size:clamp(42px, 5.6vw, 64px);
+    line-height:1.02;
+    letter-spacing:-.045em;
+    font-weight:750;
+  }
+  .landing-sub {
+    max-width:38ch;
+    margin:20px 0 0;
+    color:var(--ink-soft);
+    font-size:16px;
+    line-height:1.7;
+  }
+  .landing-slogan {
+    margin:13px 0 0;
+    color:var(--accent);
+    font-size:13px;
+    font-weight:700;
+  }
+  .landing-cta { display:flex; gap:12px; margin-top:26px; align-items:center; flex-wrap:wrap; }
+  .landing-cta .btn { padding:11px 17px; font-size:13px; border-radius:7px; font-weight:700; }
+  .landing-meta {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:24px;
+    color:var(--ink-soft);
+    font:11px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .landing-meta span:not(:first-child):before {
+    content:"·";
+    margin-right:10px;
+    color:rgba(0,0,0,.28);
+  }
+  .hero-panel {
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:12px;
+    box-shadow:0 26px 60px -38px rgba(20,30,26,.5);
+    overflow:hidden;
+  }
+  .panel-bar {
+    height:35px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:0 13px;
+    background:#fbfbf9;
+    border-bottom:1px solid rgba(0,0,0,.07);
+    color:var(--ink-soft);
+    font:11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .panel-dots { display:flex; gap:5px; }
+  .panel-dots i { width:7px; height:7px; border-radius:50%; background:#d8d7d1; }
+  .panel-stage { position:relative; height:324px; background:linear-gradient(180deg,#fff,#fcfcfa); }
+  .panel-slide {
+    position:absolute;
+    inset:0;
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(5px);
+    transition:opacity .35s ease, transform .35s ease;
+    padding:16px;
+  }
+  .panel-slide.on { opacity:1; visibility:visible; transform:none; }
+  .slide-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+  .slide-title {
+    color:var(--accent);
+    font:700 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+  }
+  .slide-note { color:var(--ink-soft); font:10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .mock-window {
+    position:relative;
+    height:240px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:#fff;
+    overflow:hidden;
+  }
+  .mock-window:before {
+    content:"";
+    position:absolute;
+    left:0; right:0; top:0;
+    height:32px;
+    background:#fbfbf9;
+    border-bottom:1px solid rgba(0,0,0,.07);
+  }
+  .view-toggle {
+    position:absolute;
+    right:10px;
+    top:7px;
+    z-index:3;
+    display:flex;
+    padding:2px;
+    border:1px solid var(--line);
+    border-radius:7px;
+    background:var(--bg);
+  }
+  .view-toggle button {
+    border:0;
+    background:transparent;
+    border-radius:5px;
+    padding:4px 9px;
+    color:var(--ink-soft);
+    font-size:11px;
+  }
+  .view-toggle button.on { background:#fff; color:var(--accent); box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  .live-view { position:absolute; inset:33px 0 0; opacity:0; visibility:hidden; transition:opacity .3s ease; }
+  .live-view.on { opacity:1; visibility:visible; }
+  .doc-map { width:100%; height:100%; }
+  .doc-map .hub { fill:#fff; stroke:#2d6cdf; stroke-width:1.8; }
+  .doc-map .leaf { fill:#fff; stroke:#cfd8de; stroke-width:1.4; }
+  .doc-map .label { fill:var(--ink); font-size:12px; font-weight:600; }
+  .doc-map .meta { fill:var(--ink-soft); font-size:9px; }
+  .doc-map .link {
+    fill:none;
+    stroke:var(--accent);
+    stroke-width:2;
+    stroke-linecap:round;
+    stroke-dasharray:240;
+    stroke-dashoffset:240;
+    animation:drawLink 1.15s ease forwards;
+  }
+  .doc-map .l2 { animation-delay:.18s; }
+  .doc-map .l3 { animation-delay:.36s; }
+  .source-code {
+    margin:0;
+    height:100%;
+    overflow:auto;
+    padding:14px 16px;
+    color:#3a3a35;
+    background:linear-gradient(180deg,#fff,#fcfcfa);
+    font:12px/1.75 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .source-code .k { color:var(--accent); font-weight:700; }
+  .source-code .id { color:#2d6cdf; }
+  .trace-grid {
+    height:240px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+  }
+  .trace-card {
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:#fff;
+    padding:13px;
+  }
+  .trace-card h4 { margin:0 0 5px; font-size:13px; }
+  .trace-card p { margin:0; color:var(--ink-soft); font-size:11px; line-height:1.45; }
+  .trace-card.changed { border-color:rgba(15,110,86,.28); background:linear-gradient(180deg,#fff,#fbfffd); }
+  .trace-card.changed:after {
+    content:"Current";
+    float:right;
+    margin-top:-2px;
+    color:var(--accent);
+    background:var(--accent-soft);
+    border-radius:999px;
+    padding:3px 6px;
+    font:700 9px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    text-transform:uppercase;
+  }
+  .ai-demo {
+    height:240px;
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    gap:12px;
+  }
+  .ai-panel,.ai-doc { border:1px solid var(--line); border-radius:12px; background:#fff; padding:13px; }
+  .ai-pills { display:flex; flex-wrap:wrap; gap:7px; }
+  .ai-pill { border:1px solid var(--line); border-radius:999px; color:var(--ink-soft); padding:4px 7px; font-size:10px; }
+  .ai-pill.local { color:var(--accent); background:var(--accent-soft); border-color:rgba(15,110,86,.16); }
+  .ai-prompt { margin-top:12px; padding:11px; border:1px solid var(--line); border-radius:10px; background:#fbfbf9; }
+  .ai-prompt h4 { margin:0 0 6px; font-size:13px; }
+  .ai-prompt p { margin:0; color:var(--ink-soft); font-size:11px; line-height:1.45; }
+  .ai-line { height:8px; margin:10px 0; border-radius:99px; background:#ebeae4; overflow:hidden; }
+  .ai-line:after { content:""; display:block; width:62%; height:100%; background:#d4efe5; border-radius:inherit; }
+  .ai-line.short:after { width:38%; }
+  .ai-line.long:after { width:82%; }
+  .panel-caption {
+    margin:10px 0 0;
+    text-align:center;
+    color:var(--ink-soft);
+    font:10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .slide-dots { display:flex; justify-content:center; gap:7px; margin-top:8px; }
+  .slide-dots button { width:7px; height:7px; padding:0; border:0; border-radius:50%; background:rgba(0,0,0,.16); }
+  .slide-dots button.on { background:var(--accent); }
+  .section { padding:86px 0; }
+  .section.alt { border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:rgba(255,255,255,.42); }
+  .section h2 {
+    max-width:13ch;
+    margin:12px 0 0;
+    font-size:clamp(27px,3.2vw,36px);
+    line-height:1.06;
+    letter-spacing:-.035em;
+  }
+  .feature-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:52px; }
+  .feature-card {
+    min-height:205px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:var(--surface);
+    padding:25px;
+  }
+  .feature-icon {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:34px;
+    height:34px;
+    margin-bottom:28px;
+    border-radius:9px;
+    color:var(--accent);
+    background:var(--accent-soft);
+    font-size:15px;
+  }
+  .feature-card h3 { margin:0; font-size:15px; }
+  .feature-card p { margin:11px 0 0; color:var(--ink-soft); font-size:13px; line-height:1.65; }
+  .cta-band { background:var(--surface); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .cta-inner { padding:72px 24px; text-align:center; }
+  .cta-inner h2 { max-width:19ch; margin:0 auto; font-size:34px; line-height:1.07; letter-spacing:-.035em; }
+  .cta-inner p { max-width:46ch; margin:14px auto 0; color:var(--ink-soft); font-size:13px; line-height:1.6; }
+  .cta-inner .btn { margin-top:22px; padding:11px 17px; font-size:13px; border-radius:7px; font-weight:700; }
+  .landing-foot { padding:28px 0 36px; color:var(--ink-soft); font-size:12px; }
+  .landing-foot .landing-wrap { display:flex; align-items:center; gap:22px; flex-wrap:wrap; }
+  .landing-foot .brand-foot { color:var(--ink); font-weight:600; display:flex; align-items:center; gap:8px; }
+  .landing-foot .brand-foot img { width:20px; height:20px; }
+  .landing-foot .spacer { flex:1; }
+  .landing-foot a { color:var(--ink-soft); }
+  @keyframes drawLink { to { stroke-dashoffset:0; } }
+  @media(max-width:850px) {
+    .landing-page .appbar { padding:0 18px; }
+    .landing-nav a:not(:first-child) { display:none; }
+    .landing-hero { grid-template-columns:1fr; gap:40px; padding:48px 0 78px; }
+    .feature-grid { grid-template-columns:1fr; }
+    .ai-demo { grid-template-columns:1fr; }
+    .panel-stage { height:390px; }
+  }
+</style>
+{% endblock %}
+{% block main %}
+<div class="landing-wrap">
+  <section class="landing-hero">
+    <div>
+      <div class="eyebrow">Live · Connect · Share</div>
+      <h1>Documentation that stays alive.</h1>
+      <p class="landing-sub">A source-aligned workspace where diagrams, decisions, requirements, and architecture stay connected and current — without replacing the systems where your work already lives.</p>
+      <p class="landing-slogan">Where changes converge, shared truth emerges.</p>
+      <div class="landing-cta">
+        <a class="btn btn-primary" href="{{ url_for('workspace.page_projects') }}">Get started</a>
+        <a class="btn" href="https://github.com/docufons/docufons-app">View on GitHub →</a>
+      </div>
+      <div class="landing-meta">
+        <span>No account</span>
+        <span>Your data never leaves your machine</span>
+        <span>ELv2</span>
+      </div>
+    </div>
+
+    <div class="hero-panel" id="heroPanel">
+      <div class="panel-bar">
+        <span class="panel-dots"><i></i><i></i><i></i></span>
+        <span>source-aligned.workspace</span>
+      </div>
+      <div class="panel-stage">
+        <article class="panel-slide on">
+          <div class="slide-head">
+            <span class="slide-title">Live diagram ⇄ source</span>
+            <span class="slide-note">one model, two synchronized views</span>
+          </div>
+          <div class="mock-window">
+            <div class="view-toggle">
+              <button id="vDiagram" class="on" type="button">Diagram</button>
+              <button id="vSource" type="button">Source</button>
+            </div>
+            <div id="liveDiagram" class="live-view on">
+              <svg class="doc-map" viewBox="0 0 440 230" role="img" aria-label="Live diagram">
+                <path class="link" d="M104 95 C154 58 202 58 252 95"/>
+                <path class="link l2" d="M104 132 C154 168 202 168 252 132"/>
+                <path class="link l3" d="M300 114 C335 114 356 90 385 68"/>
+                <rect class="hub" x="36" y="72" width="102" height="76" rx="15"/>
+                <rect class="leaf" x="222" y="72" width="116" height="76" rx="15"/>
+                <rect class="leaf" x="352" y="42" width="72" height="56" rx="12"/>
+                <text class="label" x="87" y="98" text-anchor="middle">Sample SAD</text>
+                <text class="meta" x="87" y="116" text-anchor="middle">living document</text>
+                <text class="label" x="280" y="98" text-anchor="middle">Business context</text>
+                <text class="meta" x="280" y="116" text-anchor="middle">scope · goals</text>
+                <text class="label" x="388" y="66" text-anchor="middle">Requirements</text>
+                <text class="meta" x="388" y="82" text-anchor="middle">stories · constraints</text>
+                <rect class="leaf" x="64" y="166" width="104" height="44" rx="12"/>
+                <text class="label" x="116" y="193" text-anchor="middle">Decisions</text>
+                <rect class="leaf" x="238" y="166" width="126" height="44" rx="12"/>
+                <text class="label" x="301" y="193" text-anchor="middle">Application view</text>
+              </svg>
+            </div>
+            <pre id="liveSource" class="live-view source-code"><span class="k"># same model, expressed as source</span>
+<span class="id">doc</span> Sample SAD
+
+<span class="id">section</span> Business context
+  - scope
+  - goals
+
+<span class="id">section</span> Requirements
+  - user stories
+  - constraints
+
+<span class="id">section</span> Decisions
+  - meeting note 24-06
+  - ADR-004
+
+<span class="id">section</span> Application view
+  - synced from related changes</pre>
+          </div>
+        </article>
+
+        <article class="panel-slide">
+          <div class="slide-head">
+            <span class="slide-title">Connected & traceable docs</span>
+            <span class="slide-note">one change, linked everywhere it matters</span>
+          </div>
+          <div class="trace-grid">
+            <div class="trace-card changed"><h4>Source</h4><p>Business requirement</p><p>A policy update lands in the original source and becomes the anchor for related changes.</p></div>
+            <div class="trace-card"><h4>Trace</h4><p>User story</p><p>The linked story reflects the update and preserves a clear trail back to the requirement.</p></div>
+            <div class="trace-card"><h4>Link</h4><p>Meeting decision</p><p>Captured rationale stays attached to the same change, not lost in separate notes.</p></div>
+            <div class="trace-card changed"><h4>Current</h4><p>Solution architecture</p><p>The impacted architecture section stays current and traceable to what changed upstream.</p></div>
+          </div>
+        </article>
+
+        <article class="panel-slide">
+          <div class="slide-head">
+            <span class="slide-title">Grounded local AI</span>
+            <span class="slide-note">use your sources, review before apply</span>
+          </div>
+          <div class="ai-demo">
+            <div class="ai-panel">
+              <div class="ai-pills">
+                <span class="ai-pill local">Runs locally</span>
+                <span class="ai-pill">SharePoint</span>
+                <span class="ai-pill">DevOps</span>
+                <span class="ai-pill">Architecture</span>
+              </div>
+              <div class="ai-prompt">
+                <h4>Draft section update</h4>
+                <p>Summarize the latest requirement change and update the affected architecture section with grounding from the linked sources.</p>
+              </div>
+              <div class="ai-pills" style="margin-top:12px">
+                <span class="ai-pill">[BR-12]</span>
+                <span class="ai-pill">[US-33]</span>
+                <span class="ai-pill">[ADR-04]</span>
+              </div>
+            </div>
+            <div class="ai-doc">
+              <span class="ai-pill local">grounded suggestions only</span>
+              <h4>Review draft</h4>
+              <strong>Suggested update</strong>
+              <div class="ai-line long"></div>
+              <div class="ai-line"></div>
+              <div class="ai-line short"></div>
+              <p style="color:var(--ink-soft);font-size:11px;margin-top:12px">cites original sources · ready for review</p>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="panel-caption">A living connection between diagrams, sources, and decisions.</p>
+      <div class="slide-dots" aria-label="Hero slides">
+        <button class="on" type="button" aria-label="Show first slide"></button>
+        <button type="button" aria-label="Show second slide"></button>
+        <button type="button" aria-label="Show third slide"></button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section id="why" class="section">
+  <div class="landing-wrap">
+    <div class="eyebrow">What makes DocuFons different</div>
+    <h2>Designed around how documentation really changes.</h2>
+    <div class="feature-grid">
+      <article class="feature-card">
+        <div class="feature-icon">✎</div>
+        <h3>Draw it, or write it.</h3>
+        <p>Every model is a diagram and a document at once. Sketch a process on the canvas or type it as plain text — both views stay perfectly in sync, so no one has to redraw what changed.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon">⌁</div>
+        <h3>Connected and traceable.</h3>
+        <p>Requirements, decisions, processes, and architecture link together and trace back to their source — so a change in one place is never a surprise in another, and your docs reflect reality, not last quarter.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon">♙</div>
+        <h3>AI on your terms.</h3>
+        <p>A copilot grounded in your own documents proposes changes you review and apply. It runs on your keys, on your machine — nothing changes until you say so.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="landing-wrap cta-inner">
+    <h2>Start documenting what's actually true.</h2>
+    <p>Download DocuFons and open your first model in a minute. Source-available and free to use under the Elastic License 2.0 (ELv2).<BR><BR></p>
+    <a class="btn btn-primary" href="{{ url_for('workspace.page_projects') }}">Get started</a>
+  </div>
+</section>
+
+<footer class="landing-foot">
+  <div class="landing-wrap">
+    <span class="brand-foot"><img src="{{ url_for('static', filename='img/logo.png') }}" alt="">DocuFons</span>
+    <span class="spacer"></span>
+    <a href="https://github.com/docufons/docufons-app">GitHub</a>
+    <a href="{{ url_for('workspace.page_projects') }}">My Workspace</a>
+    <a href="#">License</a>
+    <span style="width:100%;opacity:.75">© 2026 DocuFons · ELv2</span>
+  </div>
+</footer>
+{% endblock %}
+{% block scripts %}
+<script>
+(function(){
+  const slides = Array.from(document.querySelectorAll(".panel-slide"));
+  const dots = Array.from(document.querySelectorAll(".slide-dots button"));
+  const diagram = document.getElementById("liveDiagram");
+  const source = document.getElementById("liveSource");
+  const dBtn = document.getElementById("vDiagram");
+  const sBtn = document.getElementById("vSource");
+  let active = 0, live = 0;
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function setSlide(i){
+    active = i;
+    slides.forEach((slide, idx) => slide.classList.toggle("on", idx === active));
+    dots.forEach((dot, idx) => dot.classList.toggle("on", idx === active));
+  }
+  function setLive(i){
+    live = i;
+    const showDiagram = live === 0;
+    diagram.classList.toggle("on", showDiagram);
+    source.classList.toggle("on", !showDiagram);
+    dBtn.classList.toggle("on", showDiagram);
+    sBtn.classList.toggle("on", !showDiagram);
+  }
+  dots.forEach((dot, i) => dot.addEventListener("click", () => setSlide(i)));
+  dBtn.addEventListener("click", () => setLive(0));
+  sBtn.addEventListener("click", () => setLive(1));
+  if (!reduce) {
+    window.setInterval(() => setSlide((active + 1) % slides.length), 5200);
+    window.setInterval(() => setLive((live + 1) % 2), 2300);
+  }
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}{{ app_name }}{% endblock %}</title>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/logo.png') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}" />
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <header class="appbar">
+    <a class="brand" href="/">
+      <img class="brand-mark" src="{{ url_for('static', filename='img/logo.png') }}" alt="" width="26" height="26" />
+      <span class="brand-word">{{ app_name }}</span>
+    </a>
+    <div class="crumbs">{% block crumbs %}{% endblock %}</div>
+    <div class="appbar-search">
+      <input id="globalSearch" type="search" placeholder="Search all documents…" autocomplete="off" />
+      <div id="searchResults" class="search-results" hidden></div>
+    </div>
+    <div class="appbar-actions">{% block actions %}{% endblock %}</div>
+  </header>
+  <main class="main">{% block main %}{% endblock %}</main>
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/search_global.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

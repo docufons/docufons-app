@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Projects · {{ app_name }}{% endblock %}
+{% block actions %}
+  <button id="btnNewProject" class="btn btn-primary">New project</button>
+{% endblock %}
+{% block main %}
+  <div class="page">
+    <h1>Projects</h1>
+    <p class="lead">A project holds your architecture documents — each document is a numbered outline of sections, rich text, images, tables and model diagrams.</p>
+    <div id="projectGrid" class="card-grid"></div>
+    <p id="projectsEmpty" class="empty-note" hidden>No projects yet. Create your first one.</p>
+  </div>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/projects.js') }}"></script>
+{% endblock %}
