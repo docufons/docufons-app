@@ -1,0 +1,6 @@
+"use strict";
+(function () {
+  function emptySpec(){return{schemaVersion:2,profile:"class-diagram-core",width:1180,height:760,direction:"top-down",classifiers:[{id:"service",label:"Service",tag:"",kind:"class",stereotype:"service",abstract:false,x:100,y:100,width:230,height:150,attributes:[{id:"id",visibility:"private",name:"id",type:"UUID",multiplicity:"",defaultValue:"",static:false,derived:false}],operations:[{id:"handle",visibility:"public",name:"handle",returnType:"void",static:false,abstract:false,parameters:[]}],appearance:{fill:"#ffffff",border:"#475569",borderStyle:"solid",showAttributes:true,showOperations:true}}],relationships:[]}}
+  const plugin={apiVersion:1,specVersion:2,id:"class",label:"Class diagram",group:"Design",runtime:"iframe",source:"/plugins/class/frontend/editor_runtime.html?v=4",frameClass:"class-diagram-frame",frameTitle:"Class diagram editor",shellMode:"full",nameBinding:"figure-caption",capabilities:["origin-context","ai","feedback","canvas-layout"],createEmpty:emptySpec,ai:{skills:[{id:"answer",label:"Ask",kind:"text"},{id:"class_generate",label:"Generate / edit",kind:"model"},{id:"class_review",label:"Review",kind:"text"}]}};
+  if(window.registerModelPlugin)window.registerModelPlugin(plugin);else(window.PENDING_MODEL_PLUGINS||(window.PENDING_MODEL_PLUGINS=[])).push(plugin);
+})();

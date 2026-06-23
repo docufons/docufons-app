@@ -1,0 +1,8 @@
+{
+  "id": "arch-canvas",
+  "apiVersion": 1,
+  "version": "0.1.0",
+  "frontend": {"entry": "frontend/plugin.js"},
+  "backend": "web.blueprints.ai.handlers.canvas",
+  "skills": ["skills/generate/SKILL.md", "skills/review/SKILL.md"]
+}

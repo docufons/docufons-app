@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DocuFons — Business process</title>
+  <link rel="stylesheet" href="/plugins/bpmn/frontend/editor.css">
+</head><body>
+<div class="app">
+  <header class="ctx"><b>▣ DocuFons</b><span class="sub"> › Document › Process view</span><span class="spacer"></span><span>Business process · move, resize, connect</span></header>
+  <div class="toolbar">
+    <button id="backBtn">‹ Back</button><input id="nameInput" aria-label="Process name">
+    <span class="spacer"></span>
+    <button class="icon on" id="selectTool" title="Select / move / resize (V)" aria-label="Select">↖</button>
+    <button class="icon" id="connectTool" title="Connect (C)" aria-label="Connect">⌁</button>
+    <button class="icon" id="arrangeBtn" title="Auto-arrange" aria-label="Auto-arrange">☷</button>
+    <button class="icon" id="undoBtn" title="Undo" aria-label="Undo">↶</button>
+    <button class="icon" id="redoBtn" title="Redo" aria-label="Redo">↷</button>
+    <button class="icon" id="fitBtn" title="Reset zoom" aria-label="Reset zoom">⛶</button>
+    <button class="save" id="saveBtn">Save model</button>
+  </div>
+  <main class="body">
+    <aside class="palette"><h3>Palette</h3><div class="scroll">
+      <section><h4>Events</h4><div class="tiles" id="palEvents"></div></section>
+      <section><h4>Activities</h4><div class="tiles" id="palActivities"></div></section>
+      <section><h4>Gateways</h4><div class="tiles" id="palGateways"></div></section>
+      <section><h4>Artifacts</h4><div class="tiles" id="palArtifacts"></div></section>
+      <div class="help"><b>Drag a shape onto the canvas</b>, or click to add it to the selected lane. Hover a step and drag a green connection point, or use Connect.</div>
+      <section><h4>Lanes</h4><button class="wide" id="addLaneBtn">＋ Add a swimlane</button></section>
+      <section><h4>Patterns <small>(insert a starter)</small></h4><div id="patterns"></div></section>
+    </div></aside>
+    <div class="gutter" id="leftGutter"></div>
+    <section class="stage-wrap" id="stageWrap"><div id="stage"></div>
+      <div class="tip" id="tip">Drag to move · drag a corner to resize · select a flow to edit its route</div>
+      <div class="zoom"><button id="zoomOut">−</button><span id="zoomLevel">100%</span><button id="zoomIn">＋</button></div>
+    </section>
+    <div class="gutter" id="rightGutter"></div>
+    <aside class="rail" id="rail"></aside>
+  </main>
+  <footer id="nav"></footer>
+</div>
+<div id="toast" class="toast"></div>
+<div id="modal" class="modal"><div class="card"><button id="modalClose" class="close">×</button><h3 id="modalTitle"></h3><div id="modalBody"></div></div></div>
+<script src="/plugins/bpmn/frontend/process_core.js"></script>
+<script src="/plugins/bpmn/frontend/editor.js"></script>
+<script src="/plugins/bpmn/frontend/bridge.js"></script>
+</body></html>
