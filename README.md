@@ -165,7 +165,8 @@ pip install -r requirements.txt
 python flask_app_local_docufons.py
 ```
 
-Open http://127.0.0.1:5000. Runtime data is created under `data/` and is Git-ignored.
+Open http://127.0.0.1:5000 for the landing page, then choose **Get started** to enter
+the workspace at `/workspace`. Runtime data is created under `data/` and is Git-ignored.
 Set `DOCUFONS_DATA_DIR` to store it elsewhere.
 
 Copy `.env.example` values into your shell or environment manager as needed — the

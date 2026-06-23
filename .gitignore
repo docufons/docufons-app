@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Runtime data (keep local data; never publish it)
+data/*.db
+data/*.db-*
+data/uploads/
+data/exports/
+
+# Derived/local editor source and scratch screenshots (runtime uses editor_runtime.html)
+plugins/architecture_canvas/frontend/editor.html
+static/img/Screenshot*.png
+
+# Local tooling and IDE state
+.agents/
+.codex/
+.idea/
+.vscode/
+*.iml
+
+# Build/release artifacts
+*.zip
+dist/
+build/
+*.egg-info/
+
+# OS files
+.DS_Store
+Thumbs.db

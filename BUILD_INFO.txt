@@ -1,0 +1,22 @@
+DocuFons — AI build (reorganized package layout)
+Release target: 0.1.0 source-available MVP (Elastic-2.0)
+
+Top level holds only the entrypoint, docs, and config:
+  flask_app_local_docufons.py  requirements*.txt  README.md  BUILD_INFO.txt
+
+Application infrastructure lives under web/; full-stack model plugins and AI
+capabilities are repository-level packages:
+  web/__init__.py                 create_app() factory
+  web/config.py                   model registry + guardrails + AI on/off
+  web/shared/                     db.py, render_model.py, search.py, dbutil.py
+  web/exporters/                  export_docx.py, export_html.py, export_pdf.py
+  web/importers/                  import_docx.py
+  web/blueprints/<name>/          each blueprint is its own package:
+       workspace/  ai/  admin/  auth/   (each has __init__.py + routes.py)
+  web/blueprints/ai/              harness.py, skill_loader.py, context.py, tokens.py,
+                                  archive.py, routes.py, llm/providers.py
+  plugins/<plugin>/               plugin.json, frontend/, skills/*/SKILL.md
+  skills/<capability>/SKILL.md     built-in document AI capabilities
+
+Quick check (from the repository root):
+  python -c "from web import create_app; print('ok')"
