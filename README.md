@@ -17,9 +17,9 @@ traceability are planned for future releases.
 
 ## Project status
 
-`0.1.0` is an early MVP intended for individual use and evaluation. It is **not** yet
+`0.1.0` is an early MVP beta intended for individual use and evaluation. It is **not** yet
 designed for multi-user or networked deployment — authentication and a production
-deployment profile are future work.
+deployment profile are future work. Contact us for enterprise edition.
 
 Issues, discussions, and plugin-design feedback are welcome. External code and content
 contributions and pull requests are not currently accepted.
