@@ -7,7 +7,16 @@ of record. As changes happen across DevOps, SharePoint, meetings, and project
 workflows, DocuFons keeps related documents current, connected, traceable, and
 source-aligned — so scattered updates naturally converge into living documentation.
 
-The `0.1.0` release is the foundation: a local-first, single-user document workspace
+**Contact us for enterprise edition.**
+
+
+## Project status
+
+The `0.1.0` release is an early MVP beta intended for individual use and evaluation. It is **not** yet
+designed for multi-user or networked deployment — authentication and a production
+deployment profile are future work. 
+
+The `0.1.0` release includes a single-user document workspace
 that handles professional documents of almost any kind — from scratch or from your
 organisation's own templates. A numbered, recursive section outline holds rich text,
 images, tables, and embedded **model diagrams**, with one-click export to Microsoft
@@ -15,13 +24,6 @@ Word, PDF, and HTML. Content and model editors are **plugins**, so new business-
 capabilities can be added without touching the core. Collaboration, integrations, and
 traceability are planned for future releases.
 
-## Project status
-
-`0.1.0` is an early MVP beta intended for individual use and evaluation. It is **not** yet
-designed for multi-user or networked deployment — authentication and a production
-deployment profile are future work. 
-
-**Contact us for enterprise edition.**
 
 Issues, discussions, and plugin-design feedback are welcome. External code and content
 contributions and pull requests are not currently accepted.
