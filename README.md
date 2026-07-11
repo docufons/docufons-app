@@ -10,9 +10,9 @@ source-aligned — so scattered updates naturally converge into living documenta
 **Contact us for enterprise edition.**
 
 
-## Project status
+## About public repository
 
-The `0.1.0` release is an early MVP beta intended for individual use and evaluation. It is **not** yet
+This public repository includes the `0.1.0` release, which is an early MVP beta intended for individual use and evaluation. It is **not** yet
 designed for multi-user or networked deployment — authentication and a production
 deployment profile are future work. 
 
